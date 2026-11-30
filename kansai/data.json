@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-09T02:01:51.093Z",
+ "updatedAt": "2026-11-30T01:56:28.650Z",
  "items": [
   {
    "name": "0℃ 숙성 스테이크 본점",
@@ -2089,10 +2089,10 @@
    "site": "",
    "img": "https://travelcontentsapp.com/wp-content/uploads/osaka_Izakaya-make-your-own-takoyaki.webp",
    "desc": "직접 만들 수 있는 다코야키 이자카야로, 17가지 이상의 다코야키와 쿠시카츠, 해산물까지 무제한으로 즐길 수 있습니다. 오리지널 재료로 나만의 다코야키를 자유롭게 만들어 보세요. 도톤보리에서 쉽게 찾아갈 수 있어 편리합니다.",
-   "url": "https://travelcontentsapp.com/kr/attraction/osaka/%EC%A7%81%EC%A0%91-%EB%A7%8C%EB%93%9C%EB%8A%94-%EB%8B%A4%EC%BD%94%EC%95%BC%ED%82%A4-%EC%9D%B4%EC%9E%90%EC%B9%B4%EC%95%BC-takoyaki-lab/",
-   "lat": 34.6636625,
-   "lng": 135.5017751,
-   "approx": "難波駅",
+   "url": "https://travelcontentsapp.com/kr/attraction/osaka/%ec%a7%81%ec%a0%91-%eb%a7%8c%eb%93%9c%eb%8a%94-%eb%8b%a4%ec%bd%94%ec%95%bc%ed%82%a4-%ec%9d%b4%ec%9e%90%ec%b9%b4%ec%95%bc-takoyaki-lab/",
+   "lat": 34.6937,
+   "lng": 135.5023,
+   "approx": "지역 중심(위치 미확인)",
    "gmap": ""
   },
   {
@@ -3584,24 +3584,6 @@
    "lat": 35.0048875,
    "lng": 135.8887631,
    "approx": "びわ湖大津プリンスホテル",
-   "gmap": ""
-  },
-  {
-   "name": "사전 BIWAKO 비엔날레",
-   "region": "shiga",
-   "types": [
-    "attractions"
-   ],
-   "offer": "입장권 (10/24~11/23)",
-   "howto": "1. 사전 BIWAKO 비엔날레는 2026년 10월 24일(토)~11월 23일(월, 공휴일)에 개최됩니다.\n\n2. 개관일은 월, 금, 토, 일요일이며, 사전에 공식 홈페이지를 확인해 주세요.\n\n3. 입장권은 프리 패스로, 기간 중 언제든지 여러 번 입장하실 수 있습니다.\n\n4. 입장 시 창구에 오셔서 QR코드를 제시해 주시면 실권을 드립니다.",
-   "address": "",
-   "site": "",
-   "img": "https://travelcontentsapp.com/wp-content/uploads/PRE-BIWAKO-BIENNALE.webp",
-   "desc": "국내외 아티스트들이 오미하치만의 역사적인 마치야(町家)와 양조장을 무대로 작품을 선보이는 국제 예술제입니다. 2026년 가을에는 2027년 개최되는 \"공진(共振)~RESONANCE\"에 앞서, 선보이는 사전 행사로 오미하치만에서 작품 전시를 진행합니다.",
-   "url": "https://travelcontentsapp.com/kr/attraction/shiga/pre-biwako-biennale/",
-   "lat": 35.1283751,
-   "lng": 136.0979404,
-   "approx": "近江八幡市",
    "gmap": ""
   },
   {
