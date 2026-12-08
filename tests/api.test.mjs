@@ -28,7 +28,7 @@ beforeEach(() => {
 
 const { default: translate } = await import('../api/translate.js');
 const { default: identify } = await import('../api/identify.js');
-const { default: rate } = await import('../api/rate.js');
+const { default: rate, _resetRateCache } = await import('../api/rate.js');
 
 // AI 서버(Gemini) 응답 흉내
 const gemini = (text) => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] }), { status: 200 });
@@ -283,6 +283,30 @@ test('환율 서버 정상: live:true, 이후 서버가 죽어도 받아 둔 값
   const r = await call(rate, undefined, { method: 'GET' });
   assert.equal(r.json.live, true);
   assert.equal(r.json.krwPerJpy, 9.1);
+});
+
+test('환율: Yahoo 시세가 되면 그걸 쓴다 (분 단위 실시간)', async () => {
+  _resetRateCache();
+  fake = async (url) => {
+    if (url.includes('JPYKRW')) return new Response(JSON.stringify({ chart: { result: [{ meta: { regularMarketPrice: 8.19, regularMarketTime: 1796000000 } }] } }));
+    if (url.includes('JPYUSD')) return new Response(JSON.stringify({ chart: { result: [{ meta: { regularMarketPrice: 0.0063, regularMarketTime: 1796000000 } }] } }));
+    throw new Error('er-api를 부르면 안 됨');
+  };
+  const r = await call(rate, undefined, { method: 'GET' });
+  assert.equal(r.json.source, 'yahoo');
+  assert.equal(r.json.krwPerJpy, 8.19);
+  assert.equal(r.json.usdPerJpy, 0.0063);
+});
+
+test('환율: Yahoo가 막히면 하루 단위 환율(er-api)로', async () => {
+  _resetRateCache();
+  fake = async (url) => {
+    if (url.includes('yahoo')) return new Response('Too Many Requests', { status: 429 });
+    return new Response(JSON.stringify({ result: 'success', rates: { KRW: 8.2, USD: 0.0064 }, time_last_update_utc: 'x' }));
+  };
+  const r = await call(rate, undefined, { method: 'GET' });
+  assert.equal(r.json.source, 'er-api');
+  assert.equal(r.json.krwPerJpy, 8.2);
 });
 
 process.on('exit', () => (globalThis.fetch = realFetch));

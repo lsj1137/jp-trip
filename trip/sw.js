@@ -16,6 +16,7 @@ const SHELL = [
   '/money/icon.svg',
   '/kansai/icon.svg',
   '/pass/icon.svg',
+  '/fx/icon.svg',
 ];
 const OWN = new Set(SHELL);
 
